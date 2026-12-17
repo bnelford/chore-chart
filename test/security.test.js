@@ -112,6 +112,7 @@ test("configuration writes keep chore text and reject unsafe payloads", async (t
 
   const defaults = await fetch(`${base}/api/config`).then((response) => response.json());
   assert.deepEqual(defaults, {
+    title: "",
     month: null,
     peopleText: "",
     weekdayChoresText: "",
@@ -123,6 +124,7 @@ test("configuration writes keep chore text and reject unsafe payloads", async (t
   });
 
   const payload = {
+    title: "The Smith Family Chores",
     month: "2026-11",
     peopleText: "Alex\nJordan",
     weekdayChoresText: "Dishes\n\nTrash & Recycling\r\n<script>alert(1)</script>",

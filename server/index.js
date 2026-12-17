@@ -12,6 +12,7 @@ const CONFIG_PATH = path.resolve(__dirname, "../config/chore-config.json");
 const PUBLIC_PATH = path.resolve(__dirname, "../public");
 
 const DEFAULT_CONFIG = {
+  title: "",
   month: null,
   peopleText: "",
   weekdayChoresText: "",
@@ -23,6 +24,7 @@ const DEFAULT_CONFIG = {
 };
 
 const TEXT_FIELDS = [
+  "title",
   "peopleText",
   "weekdayChoresText",
   "weekendAlternatesText",

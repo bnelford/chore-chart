@@ -1,4 +1,5 @@
 {
+  "title": "Monthly Chore Chart",
   "month": null,
   "peopleText": "Alex\nJordan\nRiley\nSam",
   "weekdayChoresText": "Dishes\nLaundry\nTrash & Recycling\nVacuum Living Room\nFeed Pets",
@@ -8,4 +9,3 @@
   "startingPerson": "",
   "viewMode": "calendar"
 }
-

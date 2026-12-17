@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Nelford Monthly Chore Chart</title>
+    <title>Monthly Chore Chart</title>
     <link
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"
@@ -40,6 +40,7 @@
         margin: 0 auto;
         padding: 2.5rem 1.5rem 4rem;
         display: grid;
+        grid-template-columns: minmax(0, 1fr);
         gap: 2rem;
       }
 
@@ -78,6 +79,7 @@
         min-height: 120px;
       }
 
+      input[type="text"],
       input[type="month"],
       input[type="date"],
       select {
@@ -88,6 +90,7 @@
       }
 
       textarea:focus,
+      input[type="text"]:focus,
       input[type="month"]:focus,
       input[type="date"]:focus,
       select:focus {
@@ -642,6 +645,24 @@
         color: #1f2544;
       }
 
+      .stats-open main {
+        max-width: 1340px;
+      }
+
+      @media (max-width: 1340px) {
+        .stats-open .section-content {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        .stats-open .stats-panel {
+          width: 100%;
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          align-items: start;
+        }
+      }
+
       @media (max-width: 720px) {
         main {
           padding: 1.75rem 1rem 3rem;
@@ -782,6 +803,8 @@
     <script type="text/babel">
       const { useEffect, useMemo, useRef, useState } = React;
 
+      const DEFAULT_TITLE = "Monthly Chore Chart";
+
       const VIEW_MODES = {
         CALENDAR: "calendar",
         TABLE: "table",
@@ -894,6 +917,13 @@
         return shift;
       };
 
+      const toLocalDateKey = (date) =>
+        [
+          date.getFullYear(),
+          String(date.getMonth() + 1).padStart(2, "0"),
+          String(date.getDate()).padStart(2, "0"),
+        ].join("-");
+
       const getDaysInMonth = (year, month) => {
         const days = [];
         const cursor = new Date(year, month, 1);
@@ -902,7 +932,7 @@
           const dayDate = new Date(cursor);
 
           if (dayDate.getDay() !== 0) {
-            const dateKey = dayDate.toISOString().slice(0, 10);
+            const dateKey = toLocalDateKey(dayDate);
             days.push({
               label: dayDate.toLocaleDateString(undefined, {
                 weekday: "short",
@@ -1013,7 +1043,7 @@
 
           for (let i = 0; i < 7; i += 1) {
             const cellDate = new Date(cursor);
-            const dateKey = cellDate.toISOString().slice(0, 10);
+            const dateKey = toLocalDateKey(cellDate);
 
             week.push({
               date: cellDate,
@@ -1051,6 +1081,7 @@
               month: "long",
               day: "numeric",
               year: "numeric",
+              timeZone: "UTC",
             })
           : null;
         const directionLabel =
@@ -1393,6 +1424,7 @@
         const today = useMemo(() => new Date(), []);
 
         const [month, setMonth] = useState(defaultMonth(today));
+        const [title, setTitle] = useState("");
         const [peopleText, setPeopleText] = useState("");
         const [weekdayChoresText, setWeekdayChoresText] = useState("");
         const [weekendAlternatesText, setWeekendAlternatesText] = useState("");
@@ -1430,6 +1462,7 @@
               const savedMonth = data.month;
               const currentMonth = defaultMonth(today);
               setMonth(savedMonth || currentMonth);
+              setTitle(data.title || "");
               setPeopleText(data.peopleText || "");
               const weekdayText = data.weekdayChoresText || data.choresText || "";
               setWeekdayChoresText(weekdayText);
@@ -1470,6 +1503,7 @@
           }
 
           const payload = {
+            title,
             month,
             peopleText,
             weekdayChoresText,
@@ -1497,6 +1531,7 @@
           };
         }, [
           configLoaded,
+          title,
           month,
           peopleText,
           weekdayChoresText,
@@ -1749,6 +1784,12 @@
           setIsDrawerOpen(false);
         };
 
+        const displayTitle = title.trim() || DEFAULT_TITLE;
+
+        useEffect(() => {
+          document.title = displayTitle;
+        }, [displayTitle]);
+
         const monthLabel = useMemo(() => {
           const date = new Date(year, monthIndex - 1);
           return date.toLocaleDateString(undefined, {
@@ -1773,7 +1814,7 @@
 
         return (
           <div
-            className={`app-shell${isDrawerOpen ? " drawer-open" : ""}${printLayout ? " print-layout-active" : ""}`}
+            className={`app-shell${isDrawerOpen ? " drawer-open" : ""}${printLayout ? " print-layout-active" : ""}${showStats ? " stats-open" : ""}`}
           >
             <aside className={`drawer${isDrawerOpen ? " is-open" : ""}`}>
               <div className="drawer-header">
@@ -1790,6 +1831,19 @@
               <div className="drawer-body">
                 <div className="drawer-section">
                   <h3>Schedule</h3>
+                  <div className="field-group">
+                    <label htmlFor="drawer-title">
+                      Chart Title
+                      <span className="helper">Shown at the top of the chart and on printouts.</span>
+                    </label>
+                    <input
+                      id="drawer-title"
+                      type="text"
+                      placeholder={DEFAULT_TITLE}
+                      value={title}
+                      onChange={(event) => setTitle(event.target.value)}
+                    />
+                  </div>
                   <div className="field-group">
                     <label htmlFor="drawer-month">
                       Focus Month
@@ -1899,6 +1953,17 @@
                     />
                   </div>
                 </div>
+                <div className="drawer-section">
+                  <h3>Try It Out</h3>
+                  <div className="field-group">
+                    <span className="helper">
+                      Replaces the people and chores above with example data.
+                    </span>
+                    <button className="ghost-button" type="button" onClick={handleUseSample}>
+                      Use Sample Data
+                    </button>
+                  </div>
+                </div>
               </div>
             </aside>
             <div
@@ -1915,7 +1980,7 @@
                 >
                   Open Planner
                 </button>
-                <h1>Nelford Family Monthly Chore Chart</h1>
+                <h1>{displayTitle}</h1>
               </div>
               <div className="chart-toolbar">
                 <div className="chart-toolbar__controls">
