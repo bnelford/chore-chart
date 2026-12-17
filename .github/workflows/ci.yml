@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18, 20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Start server and hit the API
+        run: |
+          PORT=53123 npm start &
+          for i in $(seq 1 20); do
+            curl -fsS http://localhost:53123/api/config && break
+            sleep 1
+          done
+          curl -fsS http://localhost:53123/ | grep -q "<title>Monthly Chore Chart</title>"
+          curl -fsS -X POST -H "Content-Type: application/json" \
+            -d '{"peopleText":"Alex\nJordan"}' http://localhost:53123/api/config
+          curl -fsS http://localhost:53123/api/config | grep -q "Jordan"
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t chore-chart .
+      - name: Run container and hit the API
+        run: |
+          docker run -d --name chore-chart -p 53123:53123 chore-chart
+          for i in $(seq 1 20); do
+            curl -fsS http://localhost:53123/api/config && break
+            sleep 1
+          done
+          curl -fsS http://localhost:53123/api/config

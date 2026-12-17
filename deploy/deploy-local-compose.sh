@@ -2,8 +2,8 @@
 
 # Run the Docker stack locally exactly as in deployment.
 # Usage:
-#   ./deploy/run-compose-local.sh
-#   COMPOSE_FILE=other-compose.yml ./deploy/run-compose-local.sh
+#   ./deploy/deploy-local-compose.sh
+#   COMPOSE_FILE=other-compose.yml ./deploy/deploy-local-compose.sh
 
 set -euo pipefail
 

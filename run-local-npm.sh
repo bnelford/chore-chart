@@ -4,8 +4,8 @@
 # Installs dependencies if needed and then launches the app.
 #
 # Usage:
-#   ./run-local.sh
-#   PORT=3000 ./run-local.sh
+#   ./run-local-npm.sh
+#   PORT=3000 ./run-local-npm.sh
 
 set -euo pipefail
 

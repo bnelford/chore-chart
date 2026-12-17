@@ -1,7 +1,31 @@
 {
   "name": "chore-chart",
   "version": "1.0.0",
+  "description": "A self-hosted monthly chore chart with daily rotations, weekend alternates, stats, and print/PDF export.",
   "private": true,
+  "license": "MIT",
+  "author": "Beau Nelford",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bnelford/chore-chart.git"
+  },
+  "homepage": "https://github.com/bnelford/chore-chart#readme",
+  "bugs": {
+    "url": "https://github.com/bnelford/chore-chart/issues"
+  },
+  "keywords": [
+    "chores",
+    "chore-chart",
+    "family",
+    "household",
+    "rotation",
+    "self-hosted",
+    "react",
+    "express"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
   "type": "module",
   "scripts": {
     "start": "node server/index.js",
@@ -11,4 +35,3 @@
     "express": "^4.22.3"
   }
 }
-

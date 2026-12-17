@@ -4,3 +4,4 @@ npm-debug.log
 .git
 .env
 deploy.sh
+config/chore-config.json
