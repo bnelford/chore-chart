@@ -1,6 +1,7 @@
 # Monthly Chore Chart
 
 [![CI](https://github.com/bnelford/chore-chart/actions/workflows/ci.yml/badge.svg)](https://github.com/bnelford/chore-chart/actions/workflows/ci.yml)
+[![Live demo](https://img.shields.io/badge/demo-live-4f46e5)](https://bnelford.github.io/chore-chart/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18-339933?logo=node.js&logoColor=white)](package.json)
 [![Docker](https://img.shields.io/badge/docker-ready-2496ED?logo=docker&logoColor=white)](Dockerfile)
@@ -13,6 +14,9 @@ start date, and it builds a fair daily rotation for the month: weekend alternate
 Sundays off, and a printable or PDF chart to stick on the fridge.
 
 One small Node server, one HTML page, one JSON file. No database, no accounts, no build step.
+
+**[Try the live demo →](https://bnelford.github.io/chore-chart/)** The demo saves changes only in
+your browser. Self-host it so every device in the house shares one chart.
 
 ![Calendar view of a month-long chore rotation](docs/screenshots/calendar.png)
 

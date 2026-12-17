@@ -805,6 +805,35 @@
 
       const DEFAULT_TITLE = "Monthly Chore Chart";
 
+      // Used when there is no API (e.g. the GitHub Pages demo): changes stay in this browser.
+      const DEMO_STORAGE_KEY = "chore-chart-demo-config";
+      const DEMO_CONFIG = {
+        title: "Demo Chore Chart",
+        peopleText: "Alex\nJordan\nRiley\nSam",
+        weekdayChoresText: "Dishes\nLaundry\nTrash & Recycling\nVacuum Living Room",
+        weekendAlternatesText: "Deep Clean Kitchen\nMeal Prep\nGrocery Pick-Up\nBrush Pets",
+        rotationDirection: "forward",
+        startingPerson: "Alex",
+        viewMode: "calendar",
+      };
+
+      const readDemoConfig = () => {
+        try {
+          const stored = window.localStorage.getItem(DEMO_STORAGE_KEY);
+          return stored ? JSON.parse(stored) : DEMO_CONFIG;
+        } catch (error) {
+          return DEMO_CONFIG;
+        }
+      };
+
+      const writeDemoConfig = (config) => {
+        try {
+          window.localStorage.setItem(DEMO_STORAGE_KEY, JSON.stringify(config));
+        } catch (error) {
+          console.error("Failed to persist demo configuration", error);
+        }
+      };
+
       const VIEW_MODES = {
         CALENDAR: "calendar",
         TABLE: "table",
@@ -1438,6 +1467,7 @@
         const [startDateNote, setStartDateNote] = useState("");
         const [configLoaded, setConfigLoaded] = useState(false);
         const [configError, setConfigError] = useState(null);
+        const [demoMode, setDemoMode] = useState(false);
         const saveTimeoutRef = useRef(null);
         const printContainerRef = useRef(null);
         const previousStatsRef = useRef(showStats);
@@ -1452,12 +1482,14 @@
           const loadConfig = async () => {
             try {
               const response = await fetch("/api/config");
-              if (!response.ok) {
+              const isStaticHost = response.status === 404;
+              if (!response.ok && !isStaticHost) {
                 throw new Error(`Request failed with status ${response.status}`);
               }
 
-              const data = await response.json();
+              const data = isStaticHost ? readDemoConfig() : await response.json();
               if (!isMounted) return;
+              setDemoMode(isStaticHost);
 
               const savedMonth = data.month;
               const currentMonth = defaultMonth(today);
@@ -1515,6 +1547,10 @@
           };
 
           saveTimeoutRef.current = setTimeout(() => {
+            if (demoMode) {
+              writeDemoConfig(payload);
+              return;
+            }
             fetch("/api/config", {
               method: "POST",
               headers: { "Content-Type": "application/json" },
@@ -1531,6 +1567,7 @@
           };
         }, [
           configLoaded,
+          demoMode,
           title,
           month,
           peopleText,
@@ -2008,6 +2045,15 @@
                 </div>
                 <div className="section-content">
                   <div className="chart-content">
+                    {demoMode ? (
+                      <div className="helper">
+                        Demo mode: changes are saved in this browser only.{" "}
+                        <a href="https://github.com/bnelford/chore-chart#quick-start">
+                          Self-host it
+                        </a>{" "}
+                        to share one chart across your household's devices.
+                      </div>
+                    ) : null}
                     {configError ? (
                       <div className="helper" style={{ color: "#c2410c" }}>
                         {configError}
