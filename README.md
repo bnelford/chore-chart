@@ -28,6 +28,7 @@ your browser. Self-host it so every device in the house shares one chart.
 - [Quick start](#quick-start)
 - [Using the chart](#using-the-chart)
 - [How the rotation works](#how-the-rotation-works)
+- [iPhone and iPad app](#iphone-and-ipad-app)
 - [Configuration](#configuration)
 - [How it's built](#how-its-built)
 - [Running the tests](#running-the-tests)
@@ -137,6 +138,30 @@ What that means in practice:
 Because the shift is counted from a fixed start date rather than from the 1st of each month, moving to
 the next month continues the sequence without a reset.
 
+## iPhone and iPad app
+
+The [`ios/`](ios/) folder has a small native app that wraps the same `public/index.html`, so changes to
+the chart show up in both. It needs iOS 16 or later, works offline, and has no package dependencies.
+
+1. Install Xcode from the Mac App Store, then open `ios/ChoreChart.xcodeproj`.
+2. Select the **ChoreChart** target. Under **Signing & Capabilities**, choose your team. If you aren't
+   the repo owner, change the bundle identifier to something unique.
+3. Pick a simulator or your connected device and press **Run**.
+
+With a free Apple ID, an app installed this way stops opening after 7 days until you run it from Xcode
+again. A paid Apple Developer membership removes that limit.
+
+**Sharing one chart.** The app starts with its own chart, kept on the device. To use the household's
+chart instead, open the planner, tap **Household Server…**, and enter the address you use in a browser,
+such as `192.168.1.20:53123`. Plain `http` works for IP addresses and `.local` names; anything else needs
+`https`. If the server can't be reached, the app shows the last copy it saw and doesn't save changes.
+
+**Differences from the web page.** Phones list the days one under another and open at today. The app always
+opens on the current month, and changing the month doesn't change it for anyone else.
+
+**Updating React or Babel.** The app bundles its own copies in `ios/ChoreChart/Libraries`. If you change a
+version in `index.html`, the Xcode build stops and prints the command that updates the copy.
+
 ## Configuration
 
 | Setting | Where | Default |
@@ -169,6 +194,7 @@ The server exposes a deliberately tiny API:
 ├── server/index.js          # Express server: static files + /api/config
 ├── config/                  # Saved chart (chore-config.json) and example
 ├── test/                    # node:test suite (npm test)
+├── ios/                     # iPhone and iPad app around public/index.html
 ├── Dockerfile               # Digest-pinned node:22-alpine image
 ├── docker-compose.yml       # Single service, config/ mounted as a volume
 ├── run-local-npm.sh         # Convenience launcher for Node

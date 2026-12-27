@@ -805,6 +805,9 @@
 
       const DEFAULT_TITLE = "Monthly Chore Chart";
 
+      // Set by the iOS app (see ios/ChoreChart/Bridge.js) before this page loads.
+      const IOS_APP = window.ChoreChartApp || null;
+
       // Used when there is no API (e.g. the GitHub Pages demo): changes stay in this browser.
       const DEMO_STORAGE_KEY = "chore-chart-demo-config";
       const DEMO_CONFIG = {
@@ -1298,6 +1301,8 @@
           );
         }
 
+        const todayKey = toLocalDateKey(new Date());
+
         return (
           <div className="calendar-wrapper">
             <div className="calendar-grid">
@@ -1321,7 +1326,11 @@
                   }
 
                   return (
-                    <div className={classNames.join(" ")} key={key}>
+                    <div
+                      className={classNames.join(" ")}
+                      key={key}
+                      aria-current={inMonth && dateKey === todayKey ? "date" : undefined}
+                    >
                       <div className="calendar-day-number">{inMonth ? date.getDate() : ""}</div>
                       {assignment ? (
                         <div className="calendar-assignments">
@@ -1562,7 +1571,7 @@
             }).catch((error) => {
               console.error("Failed to persist configuration", error);
             });
-          }, 500);
+          }, IOS_APP ? 0 : 500); // The app batches saves itself, and may be suspended at any time.
 
           return () => {
             if (saveTimeoutRef.current) {
@@ -1743,12 +1752,21 @@
 
         const handlePrint = () => {
           withPrintLayout(async () => {
-            window.print();
+            await window.print(); // Only the iOS app returns a promise here.
           });
         };
 
         const handleExportPdf = async () => {
           await withPrintLayout(async () => {
+            const filename = `${
+              month
+                ? monthLabel.replace(/\s+/g, "-").toLowerCase()
+                : "chore-chart"
+            }-chore-chart.pdf`;
+            if (IOS_APP) {
+              await IOS_APP.exportPdf(filename);
+              return;
+            }
             if (!printContainerRef.current) {
               console.warn("Unable to locate print container for PDF export.");
               return;
@@ -1775,11 +1793,6 @@
             const x = (pageWidth - imgWidth) / 2;
             const y = (pageHeight - imgHeight) / 2;
             pdf.addImage(imgData, "PNG", x, y, imgWidth, imgHeight);
-            const filename = `${
-              month
-                ? monthLabel.replace(/\s+/g, "-").toLowerCase()
-                : "chore-chart"
-            }-chore-chart.pdf`;
             pdf.save(filename);
           });
         };
@@ -1994,6 +2007,21 @@
                     />
                   </div>
                 </div>
+                {IOS_APP ? (
+                  <div className="drawer-section">
+                    <h3>Sharing</h3>
+                    <div className="field-group">
+                      <span className="helper">{IOS_APP.sharingStatus}</span>
+                      <button
+                        className="ghost-button"
+                        type="button"
+                        onClick={() => IOS_APP.openServerSettings()}
+                      >
+                        Household Server…
+                      </button>
+                    </div>
+                  </div>
+                ) : null}
                 <div className="drawer-section">
                   <h3>Try It Out</h3>
                   <div className="field-group">
@@ -2056,6 +2084,11 @@
                           Self-host it
                         </a>{" "}
                         to share one chart across your household's devices.
+                      </div>
+                    ) : null}
+                    {IOS_APP?.notice ? (
+                      <div className="helper app-notice" style={{ color: "#c2410c" }}>
+                        {IOS_APP.notice}
                       </div>
                     ) : null}
                     {configError ? (
