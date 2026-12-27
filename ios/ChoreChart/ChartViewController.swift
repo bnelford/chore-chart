@@ -4,7 +4,7 @@ import WebKit
 /// Shows the bundled index.html and supplies the native features it needs.
 final class ChartViewController: UIViewController {
     private var webView: WKWebView!
-    private let spinner = UIActivityIndicatorView(style: .large)
+    private let splash = SplashView()
 
     private var server = ChartServer.saved
     /// What the page last loaded or saved.
@@ -34,7 +34,7 @@ final class ChartViewController: UIViewController {
         webView.backgroundColor = page
         webView.scrollView.keyboardDismissMode = .interactive
 
-        for subview in [webView!, spinner] {
+        for subview in [webView!, splash] {
             subview.translatesAutoresizingMaskIntoConstraints = false
             view.addSubview(subview)
         }
@@ -44,15 +44,16 @@ final class ChartViewController: UIViewController {
             webView.leadingAnchor.constraint(equalTo: safe.leadingAnchor),
             webView.trailingAnchor.constraint(equalTo: safe.trailingAnchor),
             webView.bottomAnchor.constraint(equalTo: safe.bottomAnchor),
-            spinner.centerXAnchor.constraint(equalTo: safe.centerXAnchor),
-            spinner.centerYAnchor.constraint(equalTo: safe.centerYAnchor),
+            splash.topAnchor.constraint(equalTo: view.topAnchor),
+            splash.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            splash.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            splash.bottomAnchor.constraint(equalTo: view.bottomAnchor),
         ])
 
         let center = NotificationCenter.default
         center.addObserver(self, selector: #selector(willEnterForeground), name: UIApplication.willEnterForegroundNotification, object: nil)
         center.addObserver(self, selector: #selector(didEnterBackground), name: UIApplication.didEnterBackgroundNotification, object: nil)
 
-        spinner.startAnimating()
         Task { await openChart() }
     }
 
@@ -301,6 +302,8 @@ extension ChartViewController: WKScriptMessageHandlerWithReply {
             if let name = body["name"] as? String { export(name: name) }
         case "print":
             printChart()
+        case "ready":
+            splash.dismiss()
         case "server":
             askForServer()
         default:
@@ -329,10 +332,6 @@ extension ChartViewController: WKNavigationDelegate {
         // Everything that isn't the bundled page opens outside the app.
         if action.navigationType == .linkActivated { UIApplication.shared.open(url) }
         decisionHandler(.cancel)
-    }
-
-    func webView(_ webView: WKWebView, didFinish navigation: WKNavigation!) {
-        spinner.stopAnimating()
     }
 
     /// iOS can stop the page's process to free memory, which leaves a blank view.
