@@ -873,6 +873,9 @@
           .map((line) => line.trim())
           .filter(Boolean);
 
+      // Keeps blank lines: a blank means "use the weekday chore in this position".
+      const parseAlternates = (value) => value.split("\n").map((line) => line.trim());
+
       const defaultMonth = (date) => {
         const year = date.getFullYear();
         const month = String(date.getMonth() + 1).padStart(2, "0");
@@ -1508,14 +1511,15 @@
               setRotationStartDate(data.rotationStartDate || "");
               setStartingPerson(data.startingPerson || "");
               setConfigError(null);
+              // Saving starts only after a successful load, so a failed one can't
+              // overwrite the saved chart with blanks.
+              setConfigLoaded(true);
             } catch (error) {
               console.error("Failed to load configuration", error);
               if (isMounted) {
-                setConfigError("Unable to load saved configuration. Using defaults.");
-              }
-            } finally {
-              if (isMounted) {
-                setConfigLoaded(true);
+                setConfigError(
+                  "Unable to load the saved chart. Reload the page to try again; changes made now won't be saved."
+                );
               }
             }
           };
@@ -1582,7 +1586,7 @@
         const people = useMemo(() => parseLines(peopleText), [peopleText]);
         const weekdayChores = useMemo(() => parseLines(weekdayChoresText), [weekdayChoresText]);
         const weekendAlternates = useMemo(
-          () => parseLines(weekendAlternatesText),
+          () => parseAlternates(weekendAlternatesText),
           [weekendAlternatesText]
         );
 
