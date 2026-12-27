@@ -48,7 +48,7 @@ struct ChartServer: Equatable {
     let url: URL
 
     private static let defaultsKey = "serverURL"
-    private static let session: URLSession = {
+    static var session: URLSession = {
         let configuration = URLSessionConfiguration.ephemeral
         configuration.timeoutIntervalForRequest = 8
         return URLSession(configuration: configuration)

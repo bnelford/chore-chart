@@ -218,6 +218,9 @@ The suite starts the server on a random port and checks the API, input validatio
 headers. It temporarily replaces `config/chore-config.json` and restores it afterwards. Run it
 against a copy if you don't want to risk your live chart.
 
+The iOS app has its own unit tests. In Xcode, open `ios/ChoreChart.xcodeproj` and press **⌘U**. CI runs
+both suites on every pull request.
+
 ## Security note
 
 The server only accepts known configuration fields, sends a strict Content-Security-Policy and other

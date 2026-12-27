@@ -100,6 +100,7 @@
 			isa = PBXGroup;
 			children = (
 				A10000000000000000000004,
+				A10000000000000000000330,
 				A10000000000000000000005,
 			);
 			sourceTree = "<group>";
@@ -127,6 +128,7 @@
 			isa = PBXGroup;
 			children = (
 				A10000000000000000000006,
+				A10000000000000000000303,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -224,6 +226,94 @@
 			productReference = A10000000000000000000006;
 			productType = "com.apple.product-type.application";
 		};
+		A10000000000000000000301 /* ChartStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartStoreTests.swift; sourceTree = "<group>"; };
+		A10000000000000000000302 /* ChartPageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartPageTests.swift; sourceTree = "<group>"; };
+		A10000000000000000000303 /* ChoreChartTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ChoreChartTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000311 /* ChartStoreTests.swift */ = {isa = PBXBuildFile; fileRef = A10000000000000000000301 /* ChartStoreTests.swift */; };
+		A10000000000000000000312 /* ChartPageTests.swift */ = {isa = PBXBuildFile; fileRef = A10000000000000000000302 /* ChartPageTests.swift */; };
+		A10000000000000000000320 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bnelford.chorechart.tests;
+				PRODUCT_NAME = ChoreChartTests;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ChoreChart.app/ChoreChart";
+			};
+			name = Debug;
+		};
+		A10000000000000000000321 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = YES;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bnelford.chorechart.tests;
+				PRODUCT_NAME = ChoreChartTests;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ChoreChart.app/ChoreChart";
+			};
+			name = Release;
+		};
+		A10000000000000000000322 /* Configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000320,
+				A10000000000000000000321,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000330 /* ChoreChartTests */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000301 /* ChartStoreTests.swift */,
+				A10000000000000000000302 /* ChartPageTests.swift */,
+			);
+			path = ChoreChartTests;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000331 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000311 /* ChartStoreTests.swift */,
+				A10000000000000000000312 /* ChartPageTests.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000332 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A10000000000000000000001 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A10000000000000000000002;
+			remoteInfo = ChoreChart;
+		};
+		A10000000000000000000333 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A10000000000000000000002 /* ChoreChart */;
+			targetProxy = A10000000000000000000332 /* PBXContainerItemProxy */;
+		};
+		A10000000000000000000334 /* ChoreChartTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A10000000000000000000322;
+			buildPhases = (
+				A10000000000000000000331,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A10000000000000000000333,
+			);
+			name = ChoreChartTests;
+			productName = ChoreChartTests;
+			productReference = A10000000000000000000303;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 		A10000000000000000000001 /* Project object */ = {
 			isa = PBXProject;
 			attributes = {
@@ -244,6 +334,7 @@
 			projectRoot = "";
 			targets = (
 				A10000000000000000000002,
+				A10000000000000000000334,
 			);
 		};
 	};
