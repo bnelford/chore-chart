@@ -91,23 +91,27 @@ final class ChartViewController: UIViewController {
                 info["notice"] = "Can’t reach \(server.address). This is the last copy of the chart; changes won’t be saved."
             }
         }
-        let bridge = try! String(contentsOf: Self.resource("Bridge", "js"), encoding: .utf8)
         let controller = webView.configuration.userContentController
         controller.removeAllUserScripts()
-        controller.addUserScript(WKUserScript(
-            source: "(function () { 'use strict';\nconst SAVED = \(Self.json(config));\nconst APP_INFO = \(Self.json(info));\n\(bridge)\n})();",
-            injectionTime: .atDocumentStart,
-            forMainFrameOnly: true
-        ))
+        controller.addUserScript(Self.bridgeScript(config: config, info: info))
         let page = Self.resource("index", "html")
         webView.loadFileURL(page, allowingReadAccessTo: page.deletingLastPathComponent())
+    }
+
+    static func bridgeScript(config: ChartConfig, info: [String: Any]) -> WKUserScript {
+        let bridge = try! String(contentsOf: resource("Bridge", "js"), encoding: .utf8)
+        return WKUserScript(
+            source: "(function () { 'use strict';\nconst SAVED = \(json(config));\nconst APP_INFO = \(json(info));\n\(bridge)\n})();",
+            injectionTime: .atDocumentStart,
+            forMainFrameOnly: true
+        )
     }
 
     private static func json(_ object: [String: Any]) -> String {
         String(decoding: try! JSONSerialization.data(withJSONObject: object), as: UTF8.self)
     }
 
-    private static func resource(_ name: String, _ ext: String) -> URL {
+    static func resource(_ name: String, _ ext: String) -> URL {
         guard let url = Bundle.main.url(forResource: name, withExtension: ext) else {
             fatalError("\(name).\(ext) is missing from the app bundle")
         }
