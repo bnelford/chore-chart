@@ -148,6 +148,16 @@ the next month continues the sequence without a reset.
 The [`ios/`](ios/) folder has a small native app that wraps the same `public/index.html`, so changes to
 the chart show up in both. It needs iOS 16 or later, works offline, and has no package dependencies.
 
+| Tap a day for its full list | Set it up in the planner | A short tour on first launch |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/iphone-day.png" width="260" alt="iPhone app showing December in seven-day rows, with Wednesday the 30th selected and each person's chores listed below"> | <img src="docs/screenshots/iphone-planner.png" width="260" alt="iPhone app with the planner open, showing the title, month, start date and rotation settings"> | <img src="docs/screenshots/iphone-tour.png" width="260" alt="iPhone app tour highlighting the Eligible People list, step 3 of 9"> |
+
+**On iPad,** the calendar has room for names and chores in every day.
+
+<img src="docs/screenshots/ipad.png" width="600" alt="iPad app showing the December calendar with each person's chores written out in every day">
+
+### Install it
+
 1. Install Xcode from the Mac App Store, then open `ios/ChoreChart.xcodeproj`.
 2. Select the **ChoreChart** target. Under **Signing & Capabilities**, choose your team. If you aren't
    the repo owner, change the bundle identifier to something unique.
