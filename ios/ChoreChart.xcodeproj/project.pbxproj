@@ -26,6 +26,8 @@
 		A10000000000000000000110 /* babel.min.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "babel.min.js"; path = "Libraries/babel.min.js"; sourceTree = "<group>"; };
 		A10000000000000000000210 /* babel.min.js */ = {isa = PBXBuildFile; fileRef = A10000000000000000000110 /* babel.min.js */; };
 		A10000000000000000000111 /* prepare-web.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = "prepare-web.sh"; path = "prepare-web.sh"; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000112 /* SplashView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SplashView.swift; sourceTree = "<group>"; };
+		A10000000000000000000212 /* SplashView.swift */ = {isa = PBXBuildFile; fileRef = A10000000000000000000112 /* SplashView.swift */; };
 		A10000000000000000000020 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -115,6 +117,7 @@
 				A10000000000000000000104 /* Assets.xcassets */,
 				A10000000000000000000105 /* Info.plist */,
 				A10000000000000000000106 /* index.html */,
+				A10000000000000000000112 /* SplashView.swift */,
 				A10000000000000000000107 /* ChartPDF.swift */,
 				A10000000000000000000108 /* react.production.min.js */,
 				A10000000000000000000109 /* react-dom.production.min.js */,
@@ -147,6 +150,7 @@
 				A10000000000000000000200 /* ChoreChartApp.swift */,
 				A10000000000000000000201 /* ChartViewController.swift */,
 				A10000000000000000000202 /* ChartStore.swift */,
+				A10000000000000000000212 /* SplashView.swift */,
 				A10000000000000000000207 /* ChartPDF.swift */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

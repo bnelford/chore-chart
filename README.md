@@ -105,6 +105,11 @@ docker run -d --name chore-chart -p 53123:53123 \
 8. Optionally list **Weekend Alternates**. Line *n* replaces weekday chore *n* on Saturdays; leave a line blank to keep the weekday chore.
 9. Close the drawer. Everything saves automatically about half a second after you stop typing.
 
+A short tour runs the first time you open the chart on a device. To see it again, choose **Take the
+Tour** at the bottom of the planner.
+
+On a phone, each day shows people's initials on their chore's colour. Tap a day to see its full list.
+
 Want to see it working before entering your own household? Scroll to the bottom of the planner and
 click **Use Sample Data**. This **replaces** the current people and chores.
 
@@ -156,8 +161,7 @@ chart instead, open the planner, tap **Household Server…**, and enter the addr
 such as `192.168.1.20:53123`. Plain `http` works for IP addresses and `.local` names; anything else needs
 `https`. If the server can't be reached, the app shows the last copy it saw and doesn't save changes.
 
-**Differences from the web page.** Phones list the days one under another and open at today. The app always
-opens on the current month, and changing the month doesn't change it for anyone else.
+**Differences from the web page.** The app always opens on the current month, and changing the month doesn't change it for anyone else.
 
 **Updating React or Babel.** The app bundles its own copies in `ios/ChoreChart/Libraries`. If you change a
 version in `index.html`, the Xcode build stops and prints the command that updates the copy.
