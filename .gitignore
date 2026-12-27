@@ -4,3 +4,5 @@ npm-debug.log*
 .DS_Store
 config/chore-config.json
 deploy/deploy-bl.sh
+xcuserdata/
+DerivedData/

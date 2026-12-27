@@ -5,3 +5,4 @@ npm-debug.log
 .env
 deploy.sh
 config/chore-config.json
+ios

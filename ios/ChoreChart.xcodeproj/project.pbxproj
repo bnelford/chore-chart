@@ -1,0 +1,251 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+		A10000000000000000000100 /* ChoreChartApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChoreChartApp.swift; sourceTree = "<group>"; };
+		A10000000000000000000200 /* ChoreChartApp.swift */ = {isa = PBXBuildFile; fileRef = A10000000000000000000100 /* ChoreChartApp.swift */; };
+		A10000000000000000000101 /* ChartViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartViewController.swift; sourceTree = "<group>"; };
+		A10000000000000000000201 /* ChartViewController.swift */ = {isa = PBXBuildFile; fileRef = A10000000000000000000101 /* ChartViewController.swift */; };
+		A10000000000000000000102 /* ChartStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartStore.swift; sourceTree = "<group>"; };
+		A10000000000000000000202 /* ChartStore.swift */ = {isa = PBXBuildFile; fileRef = A10000000000000000000102 /* ChartStore.swift */; };
+		A10000000000000000000103 /* Bridge.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = Bridge.js; sourceTree = "<group>"; };
+		A10000000000000000000203 /* Bridge.js */ = {isa = PBXBuildFile; fileRef = A10000000000000000000103 /* Bridge.js */; };
+		A10000000000000000000104 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A10000000000000000000204 /* Assets.xcassets */ = {isa = PBXBuildFile; fileRef = A10000000000000000000104 /* Assets.xcassets */; };
+		A10000000000000000000105 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A10000000000000000000106 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; name = index.html; path = ../public/index.html; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000107 /* ChartPDF.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ChartPDF.swift"; path = "ChartPDF.swift"; sourceTree = "<group>"; };
+		A10000000000000000000207 /* ChartPDF.swift */ = {isa = PBXBuildFile; fileRef = A10000000000000000000107 /* ChartPDF.swift */; };
+		A10000000000000000000108 /* react.production.min.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "react.production.min.js"; path = "Libraries/react.production.min.js"; sourceTree = "<group>"; };
+		A10000000000000000000208 /* react.production.min.js */ = {isa = PBXBuildFile; fileRef = A10000000000000000000108 /* react.production.min.js */; };
+		A10000000000000000000109 /* react-dom.production.min.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "react-dom.production.min.js"; path = "Libraries/react-dom.production.min.js"; sourceTree = "<group>"; };
+		A10000000000000000000209 /* react-dom.production.min.js */ = {isa = PBXBuildFile; fileRef = A10000000000000000000109 /* react-dom.production.min.js */; };
+		A10000000000000000000110 /* babel.min.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; name = "babel.min.js"; path = "Libraries/babel.min.js"; sourceTree = "<group>"; };
+		A10000000000000000000210 /* babel.min.js */ = {isa = PBXBuildFile; fileRef = A10000000000000000000110 /* babel.min.js */; };
+		A10000000000000000000111 /* prepare-web.sh */ = {isa = PBXFileReference; lastKnownFileType = text.script.sh; name = "prepare-web.sh"; path = "prepare-web.sh"; sourceTree = SOURCE_ROOT; };
+		A10000000000000000000020 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A10000000000000000000021 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A10000000000000000000022 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ChoreChart/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bnelford.chorechart;
+				PRODUCT_NAME = ChoreChart;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A10000000000000000000023 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ChoreChart/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.bnelford.chorechart;
+				PRODUCT_NAME = ChoreChart;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A10000000000000000000003 /* Main */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000004,
+				A10000000000000000000005,
+			);
+			sourceTree = "<group>";
+		};
+		A10000000000000000000004 /* ChoreChart */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000100 /* ChoreChartApp.swift */,
+				A10000000000000000000101 /* ChartViewController.swift */,
+				A10000000000000000000102 /* ChartStore.swift */,
+				A10000000000000000000103 /* Bridge.js */,
+				A10000000000000000000104 /* Assets.xcassets */,
+				A10000000000000000000105 /* Info.plist */,
+				A10000000000000000000106 /* index.html */,
+				A10000000000000000000107 /* ChartPDF.swift */,
+				A10000000000000000000108 /* react.production.min.js */,
+				A10000000000000000000109 /* react-dom.production.min.js */,
+				A10000000000000000000110 /* babel.min.js */,
+				A10000000000000000000111 /* prepare-web.sh */,
+			);
+			path = ChoreChart;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000005 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A10000000000000000000006,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A10000000000000000000006 /* ChoreChart.app */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = ChoreChart.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+		A10000000000000000000007 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000200 /* ChoreChartApp.swift */,
+				A10000000000000000000201 /* ChartViewController.swift */,
+				A10000000000000000000202 /* ChartStore.swift */,
+				A10000000000000000000207 /* ChartPDF.swift */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000008 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A10000000000000000000009 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A10000000000000000000203 /* Bridge.js */,
+				A10000000000000000000204 /* Assets.xcassets */,
+				A10000000000000000000208 /* react.production.min.js */,
+				A10000000000000000000209 /* react-dom.production.min.js */,
+				A10000000000000000000210 /* babel.min.js */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1000000000000000000000C /* Prepare index.html */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"$(SRCROOT)/prepare-web.sh",
+				"$(SRCROOT)/../public/index.html",
+				"$(SRCROOT)/ChoreChart/Libraries/react.production.min.js",
+				"$(SRCROOT)/ChoreChart/Libraries/react-dom.production.min.js",
+				"$(SRCROOT)/ChoreChart/Libraries/babel.min.js",
+			);
+			name = "Prepare index.html";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/index.html",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "sh \"$SCRIPT_INPUT_FILE_0\" \"$SCRIPT_INPUT_FILE_1\" \"$SRCROOT/ChoreChart/Libraries\" \"$SCRIPT_OUTPUT_FILE_0\"\n";
+		};
+		A1000000000000000000000A /* Configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000020,
+				A10000000000000000000021,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1000000000000000000000B /* Configurations */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A10000000000000000000022,
+				A10000000000000000000023,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A10000000000000000000002 /* ChoreChart */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1000000000000000000000B;
+			buildPhases = (
+				A10000000000000000000007,
+				A10000000000000000000008,
+				A10000000000000000000009,
+				A1000000000000000000000C,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ChoreChart;
+			productName = ChoreChart;
+			productReference = A10000000000000000000006;
+			productType = "com.apple.product-type.application";
+		};
+		A10000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = A1000000000000000000000A;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A10000000000000000000003;
+			productRefGroup = A10000000000000000000005;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A10000000000000000000002,
+			);
+		};
+	};
+	rootObject = A10000000000000000000001 /* Project object */;
+}
